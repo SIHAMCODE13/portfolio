@@ -10,6 +10,13 @@ Bienvenue sur le dépôt de mon portfolio personnel ! Ce site web a été conçu
 Je suis **TALBI SIHAM**, étudiante en 3ème année d'ingénierie informatique à l'**ENSA Fès**, avec une spécialisation en **Intelligence Artificielle et Confiance Numérique**. Je suis profondément passionnée par le **Cloud Computing**, le **DevOps** et l'application de l'**IA** pour résoudre des problèmes complexes.
 
 Ce portfolio est une vitrine de mon travail et de ma passion pour la technologie.
+## 🌐 Portfolio en ligne
+
+Découvrez mon portfolio personnel pour explorer mon parcours académique,
+mes compétences techniques, mes expériences professionnelles,
+mes projets et mes certifications.
+
+🔗 **[Visiter mon Portfolio](https://sihamcode13.github.io/portfolio/)**
 
 ## 🚀 Fonctionnalités Principales
 
