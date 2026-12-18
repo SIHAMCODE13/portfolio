@@ -2130,248 +2130,327 @@ body:not(.dark-mode) .cursor {
 
 /* Projects Section */
  /* Projects Section */
-        .projects {
-            padding: 100px 0;
-            background: var(--white);
-        }
 
-        .projects h2 {
-            text-align: center;
-            font-size: 3rem;
-            margin-bottom: 60px;
-            color: var(--text-dark);
-            position: relative;
-            font-weight: 700;
-        }
 
-        .projects h2::after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: var(--gradient);
-            border-radius: 2px;
-        }
+/* =====================================
+   3D PROJECT COVERFLOW CAROUSEL
+===================================== */
 
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-        }
+.projects-section {
+    overflow: hidden;
+    padding: 90px 4%;
+}
 
-        .project-card {
-            background: var(--white);
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            border: 1px solid rgba(99, 102, 241, 0.1);
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
+.projects-section .projects-carousel {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+}
 
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-hover);
-            border-color: rgba(99, 102, 241, 0.2);
-        }
+/* Zone 3D */
 
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: var(--gradient);
-        }
+.projects-section {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 950px;
+    padding: 70px 4% 100px;
+    overflow: visible;
+    isolation: isolate;
+}
 
-        /* Container pour l'image du projet */
-        .project-img-container {
-            height: 220px;
-            overflow: hidden;
-            position: relative;
-            background: linear-gradient(135deg, #f0f4ff 0%, #e6f7ff 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+.projects-section .projects-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 680px;
+    margin: 35px auto 0;
+    perspective: 1600px;
+    isolation: isolate;
+    overflow: visible;
+}
 
-        /* Images réelles des projets */
-        .project-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-            border-radius: 8px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
+.projects-section .projects-track {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 650px;
+    min-height: 650px;
+    padding: 0;
+    overflow: visible;
+    transform-style: preserve-3d;
+    z-index: 1;
+}
 
-        .project-card:hover .project-image {
-            transform: scale(1.05);
-        }
+.projects-section .carousel-footer {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
 
-        /* Placeholder pour les projets sans image réelle */
-        .project-placeholder {
-            width: 100%;
-            height: 100%;
-            background: var(--gradient);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
+/* Cartes */
+.projects-section .project-card {
+    position: absolute;
+    top: 20px;
+    left: 50%;
 
-        .project-placeholder .title {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
+    width: 55%;
+    max-width: 510px;
+    height: 590px;
+    min-width: 0;
 
-        .project-placeholder .subtitle {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
+    display: flex;
+    flex-direction: column;
 
-        .project-placeholder .accent {
-            margin-top: 15px;
-            width: 60px;
-            height: 4px;
-            background: white;
-            border-radius: 2px;
-        }
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 
-        /* Couleurs différentes pour chaque projet */
-        .project-robot .project-placeholder {
-            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
-        }
+    transform: translateX(-50%) scale(.65);
+    transform-origin: center center;
+    transform-style: preserve-3d;
 
-        .project-web .project-placeholder {
-            background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
-        }
+    transition:
+        transform .75s cubic-bezier(.2,.75,.25,1),
+        opacity .6s ease,
+        filter .6s ease;
 
-        .project-java .project-placeholder {
-            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-        }
+    border: 1px solid rgba(115, 255, 220, .25);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #15172c, #090d1b);
+    box-shadow: 0 20px 60px rgba(0,0,0,.55);
+}
 
-        .project-chatbot .project-placeholder {
-            background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
-        }
+/* Projet central */
+.projects-section .project-card.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 10;
 
-        .project-password .project-placeholder {
-            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
-        }
+    transform: translateX(-50%) translateZ(100px) scale(1);
+    filter: brightness(1);
+    border-color: rgba(100, 255, 220, .75);
+    box-shadow:
+        0 0 25px rgba(0,255,200,.12),
+        0 25px 70px rgba(0,0,0,.65);
+}
 
-        .project-content {
-            padding: 25px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
+/* Projet à gauche */
+.projects-section .project-card.is-prev {
+    opacity: .65;
+    visibility: visible;
+    pointer-events: none;
+    z-index: 5;
 
-        .project-title {
-            font-size: 1.4rem;
-            margin-bottom: 15px;
-            color: var(--text-dark);
-            font-weight: 700;
-            line-height: 1.3;
-        }
+    transform:
+        translateX(-145%)
+        translateZ(-130px)
+        rotateY(30deg)
+        scale(.78);
 
-        .project-description {
-            color: var(--text-light);
-            margin-bottom: 20px;
-            line-height: 1.6;
-            flex-grow: 1;
-        }
+    filter: brightness(.65);
+}
 
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
+/* Projet à droite */
+.projects-section .project-card.is-next {
+    opacity: .65;
+    visibility: visible;
+    pointer-events: none;
+    z-index: 5;
 
-        .project-tag {
-            background: rgba(99, 102, 241, 0.1);
-            color: var(--primary-color);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: var(--transition);
-        }
+    transform:
+        translateX(45%)
+        translateZ(-130px)
+        rotateY(-30deg)
+        scale(.78);
 
-        .project-tag:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: translateY(-2px);
-        }
+    filter: brightness(.65);
+}
 
-        .project-links {
-            display: flex;
-            gap: 15px;
-            margin-top: auto;
-        }
+/* Image */
+.projects-section .project-img-container {
+    flex-shrink: 0;
+    height: 190px;
+    overflow: hidden;
+    position: relative;
+    border-radius: 17px 17px 0 0;
+}
 
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            padding: 8px 16px;
-            border-radius: 20px;
-            background: rgba(99, 102, 241, 0.1);
-            transition: var(--transition);
-        }
+.projects-section .project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
-        .project-link:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: translateY(-2px);
-        }
+/* Contenu */
+.projects-section .project-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px;
+    scrollbar-width: thin;
+    scrollbar-color: #8061ff transparent;
+}
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .projects h2 {
-                font-size: 2.5rem;
-            }
-            
-            .project-img-container {
-                height: 200px;
-            }
-        }
+.projects-section .project-title {
+    font-size: 1.15rem;
+    line-height: 1.5;
+}
 
-        @media (max-width: 480px) {
-            .projects h2 {
-                font-size: 2rem;
-            }
-            
-            .project-links {
-                flex-direction: column;
-                gap: 10px;
-            }
-            
-            .project-link {
-                justify-content: center;
-            }
-        }
+.projects-section .project-description {
+    font-size: .85rem;
+    line-height: 1.7;
+}
+
+.projects-section .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.projects-section .project-tag {
+    font-size: .68rem;
+}
+
+/* Flèches : toujours au-dessus des cartes */
+.projects-section .carousel-btn {
+    position: absolute;
+    top: 50%;
+    z-index: 100;
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #a78bfa;
+    border-radius: 50%;
+    background: #15152d;
+    color: white;
+
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    transform: translateY(-50%);
+    box-shadow: 0 0 18px rgba(139, 92, 246, .55);
+}
+
+
+.projects-section .carousel-btn.prev {
+    left: 12px;
+}
+
+.projects-section .carousel-btn.next {
+    right: 12px;
+}
+
+.projects-section .carousel-btn:hover {
+    background: #7950ef;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.projects-section .carousel-btn:disabled {
+    opacity: .7;
+    cursor: pointer;
+}
+
+/* Compteur et progression */
+.projects-section .carousel-footer {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.projects-section .carousel-progress {
+    height: 3px;
+    background: rgba(255,255,255,.12);
+}
+
+.projects-section .carousel-progress-bar {
+    background: linear-gradient(90deg, #a855f7, #00ffd5);
+    box-shadow: 0 0 12px #00ffd5;
+}
+
+.projects-section .carousel-controls-info {
+    color: #b8bdd0;
+    letter-spacing: 1px;
+}
+
+/* Tablette */
+@media (max-width: 900px) {
+    .projects-section .projects-track {
+        height: 680px;
+    }
+
+    .projects-section .project-card {
+        width: 65%;
+    }
+
+    .projects-section .project-card.is-prev {
+        transform: translateX(-125%) translateZ(-130px)
+                   rotateY(25deg) scale(.72);
+    }
+
+    .projects-section .project-card.is-next {
+        transform: translateX(25%) translateZ(-130px)
+                   rotateY(-25deg) scale(.72);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .projects-section {
+        padding: 60px 3%;
+    }
+
+    .projects-section .projects-track {
+        height: 660px;
+    }
+
+    .projects-section .project-card {
+        width: 78%;
+        height: 600px;
+    }
+
+    .projects-section .project-card.is-prev {
+        transform: translateX(-105%) translateZ(-180px)
+                   rotateY(18deg) scale(.68);
+        opacity: .35;
+    }
+
+    .projects-section .project-card.is-next {
+        transform: translateX(5%) translateZ(-180px)
+                   rotateY(-18deg) scale(.68);
+        opacity: .35;
+    }
+
+    .projects-section .carousel-btn {
+        width: 42px;
+        height: 42px;
+        top: 48%;
+    }
+
+    .projects-section .carousel-btn.prev {
+        left: 0;
+    }
+
+    .projects-section .carousel-btn.next {
+        right: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .projects-section .project-card {
+        transition: none;
+    }
+}
+
+
+
+
+/**********************************************************************
         /* Education Section */
         .education {
             background-color: var(--white);
@@ -5265,210 +5344,364 @@ canvas.addEventListener('mousemove', (e) => {
         <img class="modal-content" id="modalImage">
     </div>
     <!-- Projects Section -->
-   <section id="projects" class="projects fade-in">
-        <div class="container">
-            <h2>Mes projets </h2>
-            <div class="projects-grid">
-                <!-- Projet 5: Transformation d'une application monolithique en microservices sur AWS -->
-                <div class="project-card project-aws">
-<div class="project-img-container">
-    <img src="src/app_microservices.png" 
-         alt="Transformation d'une application monolithique en microservices sur AWS" 
-         class="project-image"
-         style="object-fit: contain; max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; margin: 0 auto;">
-</div>
-                    <div class="project-content">
-                        <h3 class="project-title">Transformation d'une application monolithique en microservices sur AWS</h3>
-                        <p class="project-description">Migration d'une application monolithique vers une architecture microservices Node.js déployée sur AWS avec Docker, ECS Fargate et un pipeline CI/CD Blue/Green.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">AWS</span>
-                            <span class="project-tag">Docker</span>
-                            <span class="project-tag">ECS Fargate</span>
-                            <span class="project-tag">Node.js</span>
-                            <span class="project-tag">CI/CD</span>
-                            <span class="project-tag">IAM/VPC</span>
-                        </div>
-                        <div class="project-links">
-                        <div class="project-links">
-                            <a href="https://github.com/SIHAMCODE13/aws-microservices-cicd-pipeline.git" class="project-link" target="_blank">
-                                <i class="fab fa-github"></i>
-                                Code Source
-                            </a>
-                        </div>
-                      </div>
-                    </div>
-                </div>
-                      <!-- Projet 3: Application JAVA de location de voitures -->
-                <div class="project-card project-java">
-                    <div class="project-img-container">
-                        <!-- Remplacez cette URL par votre image réelle -->
-        <img src="src/location_voiture_java.png" 
-             alt="Application JAVA de location de voitures" 
-             class="project-image">                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Application JAVA de location de voitures</h3>
-                        <p class="project-description">Application desktop complète de gestion de location de véhicules avec base de données MySQL et interface graphique intuitive développée en Java Swing.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Java</span>
-                            <span class="project-tag">Swing</span>
-                            <span class="project-tag">MySQL</span>
-                            <span class="project-tag">Desktop App</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/SIHAMCODE13/projet_location_voitures.git" class="project-link" target="_blank">
-                                <i class="fab fa-github"></i>
-                                Code Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Projet 1: Fire fighting Robot -->
-                <div class="project-card project-robot">
-                    <div class="project-img-container">
-                        <!-- Remplacez cette URL par votre image réelle -->
-                        <div class="project-placeholder">
-        <img src="src/robot.jpg" 
-             class="project-image">                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Fire fighting Robot</h3>
-                        <p class="project-description">Robot autonome de lutte contre les incendies intégrant des capteurs infrarouges et un système de navigation intelligent pour la détection et l'extinction de feux.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Robotique</span>
-                            <span class="project-tag">Automatisation</span>
-                            <span class="project-tag">Arduino</span>
-                            <span class="project-tag">Capteurs</span>
-                        </div>
-                        <div class="project-links">
-                            <!-- Ajoutez un lien GitHub si disponible -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Projet 2: Site web des services bureautiques -->
-                <div class="project-card project-web">
-                    <div class="project-img-container">
-                        <!-- Remplacez cette URL par votre image réelle -->
-          <img src="src/services_bureau.png" 
-             alt="Site web des services bureautiques" 
-             class="project-image">
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Site web des services bureautiques</h3>
-                        <p class="project-description">Plateforme web complète pour la gestion des services bureautiques avec interface utilisateur intuitive et système de gestion de contenu.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">Web Development</span>
-                            <span class="project-tag">HTML/CSS</span>
-                            <span class="project-tag">JavaScript</span>
-                            <span class="project-tag">PHP</span>
-                            <span class="project-tag">MySQL</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/SIHAMCODE13/Plateforme-web-pour-la-gestion-des-services-bureautiques.git" class="project-link" target="_blank">
-                                <i class="fab fa-github"></i>
-                                Code Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
 
 
-                <!-- Projet 4: Chatbot pédagogique réseaux -->
-                <div class="project-card project-chatbot">
-                    <div class="project-img-container">
-                        <!-- Remplacez cette URL par votre image réelle -->
-                        <div class="project-placeholder">
-                            <div class="title">CHATBOT</div>
-                            <div class="subtitle">Pédagogique Réseaux</div>
-                            <div class="subtitle">IA • RASA • Python</div>
-                            <div class="accent"></div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Chatbot pédagogique réseaux</h3>
-                        <p class="project-description">Assistant intelligent utilisant RASA et l'IA conversationnelle pour faciliter l'apprentissage des concepts réseaux informatiques.</p>
-                        <div class="project-tags">
-                            <span class="project-tag">IA</span>
-                            <span class="project-tag">Chatbot</span>
-                            <span class="project-tag">Python</span>
-                            <span class="project-tag">NLP</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com" class="project-link" target="_blank">
-                                <i class="fab fa-github"></i>
-                                Code Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
+<section id="projects" class="projects-section">
 
-<!-- Projet 5: Générateur de mots de passe -->
-<div class="project-card project-password">
-    <div class="project-img-container">
-        <img src="src/password_generator.png" 
-             alt="Générateur de mots de passe" 
-             class="project-image">
-    </div>
-    <div class="project-content">
-        <h3 class="project-title">Générateur de mots de passe</h3>
-        <p class="project-description">Outil de génération de mots de passe sécurisés avec options de personnalisation, analyse de robustesse et interface web conviviale.</p>
-        <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">Sécurité</span>
-            <span class="project-tag">Cryptographie</span>
-            <span class="project-tag">Web App</span>
-        </div>
-        <div class="project-links">
-            <a href="https://github.com/SIHAMCODE13/mon_premier_mini_projet.git" class="project-link" target="_blank">
-                <i class="fab fa-github"></i>
-                Code Source
-            </a>
-            <a href="https://huggingface.co/spaces/SIHAMCODE/password-generator-siham" class="project-link" target="_blank">
-                <i class="fas fa-terminal"></i>
-                Utiliser en ligne
-            </a>
-        </div>
-    </div>
-</div>    
+<div class="projects-header" style="
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 0 auto 35px;
+    padding: 20px 15px;
+">
 
-<!-- Projet : Portfolio Personnel -->
-<div class="project-card project-portfolio">
-  <div class="project-img-container">
-    <img src="src/portfolio.png" alt="Portfolio" class="project-image">
-    
+    <span class="section-subtitle" style="
+        display: block;
+        text-align: center;
+        margin-bottom: 15px;
+        letter-spacing: 2px;
+    ">MY WORK</span>
 
-  </div>
+    <h2 style="
+        width: 100%;
+        text-align: center;
+        margin: 0 0 15px;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 800;
+    ">Mes projets</h2>
 
-  <div class="project-content">
-    <h3 class="project-title">Portfolio Personnel</h3>
-    <p class="project-description">
-      Site portfolio futuriste conçu pour présenter mes compétences, projets et certifications avec des animations néon, des effets 3D et une navigation fluide.
+    <p style="
+        width: 100%;
+        max-width: 750px;
+        text-align: center;
+        margin: 0 auto;
+        line-height: 1.8;
+        font-size: 1rem;
+        color: #c4c8d6;
+    ">
+        Une sélection de projets réalisés autour du développement Full Stack,
+        du Cloud et de l'ingénierie logicielle.
     </p>
 
-    <div class="project-tags">
-      <span class="project-tag">HTML/CSS</span>
-      <span class="project-tag">JavaScript</span>
-      <span class="project-tag">Responsive</span>
-    </div>
-
-    <div class="project-links">
-      <a href="https://github.com/SIHAMCODE13/portfolio" class="project-link" target="_blank">
-        <i class="fab fa-github"></i> Code Source
-      </a>
-      <a href="https://sihamcode13.github.io/portfolio/" class="project-link" target="_blank">
-        <i class="fas fa-external-link-alt"></i> Voir en ligne
-      </a>
-    </div>
-  </div>
 </div>
 
 
+    <div class="projects-carousel">
 
-</div>
-            
-        </section>   
-        
+ <button type="button"
+            class="carousel-btn prev"
+            aria-label="Projet précédent">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+
+        <div class="projects-track" id="projectsTrack">
+
+            <!-- Projet FixIt -->
+            <article class="project-card project-fixit">
+                <div class="project-img-container">
+                    <img src="src/fixit.png"
+                         alt="Application FixIt de gestion de maintenance"
+                         class="project-image">
+                    <span class="project-category">FULL STACK</span>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-number">01 / FULL STACK</span>
+                    <h3 class="project-title">FixIt – Gestion de la maintenance</h3>
+
+                    <p class="project-description">
+                        Application web Full Stack de signalement et de suivi des incidents
+                        de maintenance, avec gestion des interventions et tableaux de bord KPI.
+                    </p>
+
+                    <div class="project-highlights">
+                        <span><i class="fas fa-users"></i> 3 rôles : ADMIN, TECHNICIAN, STUDENT</span>
+                        <span><i class="fas fa-ticket-alt"></i> Workflow de traitement des tickets</span>
+                        <span><i class="fas fa-shield-alt"></i> JWT et upload sécurisé</span>
+                    </div>
+
+                    <div class="project-tags">
+                        <span class="project-tag">Java 17</span>
+                        <span class="project-tag">Spring Boot 3.3</span>
+                        <span class="project-tag">Angular 18</span>
+                        <span class="project-tag">Spring Security</span>
+                        <span class="project-tag">JWT</span>
+                        <span class="project-tag">MySQL 8</span>
+                        <span class="project-tag">Swagger</span>
+                    </div>
+
+                    <div class="project-links">
+                        <!-- Remplacer par le lien GitHub réel -->
+                        <a href="https://github.com/SIHAMCODE13/FixIt-ENSA" class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> Code Source
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Projet AWS -->
+            <article class="project-card project-aws">
+                <div class="project-img-container">
+                    <img src="src/app_microservices.png"
+                         alt="Architecture microservices sur AWS"
+                         class="project-image">
+                    <span class="project-category">CLOUD & DEVOPS</span>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-number">02 / CLOUD</span>
+                    <h3 class="project-title">Transformation en microservices sur AWS</h3>
+
+                    <p class="project-description">
+                        Migration d'une application monolithique Node.js vers une architecture
+                        microservices déployée sur AWS avec Docker, ECS Fargate et pipeline CI/CD.
+                    </p>
+
+                    <div class="project-tags">
+                        <span class="project-tag">AWS</span>
+                        <span class="project-tag">Docker</span>
+                        <span class="project-tag">ECS Fargate</span>
+                        <span class="project-tag">Node.js</span>
+                        <span class="project-tag">CI/CD</span>
+                        <span class="project-tag">IAM / VPC</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/SIHAMCODE13/aws-microservices-cicd-pipeline.git"
+                           class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> Code Source
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Application Java -->
+            <article class="project-card project-java">
+                <div class="project-img-container">
+                    <img src="src/location_voiture_java.png"
+                         alt="Application Java de location de voitures"
+                         class="project-image">
+                    <span class="project-category">JAVA DEVELOPMENT</span>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-number">03 / JAVA</span>
+                    <h3 class="project-title">Application Java de location de voitures</h3>
+
+                    <p class="project-description">
+                        Application desktop de gestion de location de véhicules avec
+                        une interface graphique développée en Java Swing et une base MySQL.
+                    </p>
+
+                    <div class="project-tags">
+                        <span class="project-tag">Java</span>
+                        <span class="project-tag">Swing</span>
+                        <span class="project-tag">MySQL</span>
+                        <span class="project-tag">Desktop App</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/SIHAMCODE13/projet_location_voitures.git"
+                           class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> Code Source
+                        </a>
+                    </div>
+                </div>
+            </article>
+                        <!-- Portfolio -->
+            <article class="project-card project-portfolio">
+                <div class="project-img-container">
+                    <img src="src/portfolio.png" alt="Portfolio personnel" class="project-image">
+                    <span class="project-category">WEB DESIGN</span>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-number">04 / PERSONAL</span>
+                    <h3 class="project-title">Portfolio Personnel</h3>
+
+                    <p class="project-description">
+                        Portfolio interactif conçu pour présenter mes compétences,
+                        projets et certifications avec des animations modernes.
+                    </p>
+
+                    <div class="project-tags">
+                        <span class="project-tag">HTML / CSS</span>
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">Responsive</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/SIHAMCODE13/portfolio"
+                           class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> Code Source
+                        </a>
+                        <a href="https://sihamcode13.github.io/portfolio/"
+                           class="project-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Voir en ligne
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+
+
+
+            <!-- Services bureautiques -->
+            <article class="project-card project-web">
+                <div class="project-img-container">
+                    <img src="src/services_bureau.png"
+                         alt="Plateforme de services bureautiques"
+                         class="project-image">
+                    <span class="project-category">WEB DEVELOPMENT</span>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-number">05 / WEB</span>
+                    <h3 class="project-title">Plateforme de services bureautiques</h3>
+
+                    <p class="project-description">
+                        Plateforme web de gestion des services bureautiques
+                        avec interface utilisateur et gestion des données.
+                    </p>
+
+                    <div class="project-tags">
+                        <span class="project-tag">HTML / CSS</span>
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">PHP</span>
+                        <span class="project-tag">MySQL</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/SIHAMCODE13/Plateforme-web-pour-la-gestion-des-services-bureautiques.git"
+                           class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> Code Source
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Chatbot -->
+            <article class="project-card project-chatbot">
+                <div class="project-img-container">
+                    <img src="src/chatbot.png"
+                         alt="chatbot"
+                         class="project-image">
+                    <span class="project-category">ARTIFICIAL INTELLIGENCE</span>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-number">06 / AI</span>
+                    <h3 class="project-title">Chatbot pédagogique réseaux</h3>
+
+                    <p class="project-description">
+                        Assistant conversationnel basé sur RASA et le NLP
+                        pour faciliter l'apprentissage des réseaux informatiques.
+                    </p>
+
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">RASA</span>
+                        <span class="project-tag">NLP</span>
+                        <span class="project-tag">IA</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com" class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> Code Source
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Password Generator -->
+            <article class="project-card project-password">
+                <div class="project-img-container">
+                    <img src="src/password_generator.png"
+                         alt="Générateur de mots de passe"
+                         class="project-image">
+                    <span class="project-category">CYBERSECURITY</span>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-number">07 / SECURITY</span>
+                    <h3 class="project-title">Générateur de mots de passe</h3>
+
+                    <p class="project-description">
+                        Outil de génération de mots de passe sécurisés avec
+                        options de personnalisation et analyse de robustesse.
+                    </p>
+
+                    <div class="project-tags">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Sécurité</span>
+                        <span class="project-tag">Cryptographie</span>
+                        <span class="project-tag">Web App</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://github.com/SIHAMCODE13/mon_premier_mini_projet.git"
+                           class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> Code Source
+                        </a>
+                        <a href="https://huggingface.co/spaces/SIHAMCODE/password-generator-siham"
+                           class="project-link" target="_blank">
+                            <i class="fas fa-external-link-alt"></i> Démo
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Robot -->
+            <article class="project-card project-robot">
+                <div class="project-img-container">
+                    <img src="src/robot.jpg" alt="Fire Fighting Robot" class="project-image">
+                    <span class="project-category">ROBOTICS</span>
+                </div>
+
+                <div class="project-content">
+                    <span class="project-number">08 / ROBOTICS</span>
+                    <h3 class="project-title">Fire Fighting Robot</h3>
+
+                    <p class="project-description">
+                        Robot autonome de lutte contre les incendies intégrant
+                        des capteurs infrarouges et un système de navigation intelligent.
+                    </p>
+
+                    <div class="project-tags">
+                        <span class="project-tag">Arduino</span>
+                        <span class="project-tag">Robotique</span>
+                        <span class="project-tag">Automatisation</span>
+                        <span class="project-tag">Capteurs</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+    <button type="button"
+            class="carousel-btn next"
+            aria-label="Projet suivant">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+    </div>
+
+    <div class="carousel-footer">
+        <div class="carousel-progress">
+            <div class="carousel-progress-bar" id="projectsProgress"></div>
+        </div>
+
+        <div class="carousel-controls-info">
+            <span id="projectsCounter">01 / 08</span>
+            <span class="carousel-hint">
+                <i class="fas fa-arrows-left-right"></i>
+                Faites défiler pour explorer
+            </span>
+        </div>
+    </div>
+</section>
         <!-- Contact Section -->
 <!-- Contact Section -->
 <section id="contact" class="contact fade-in">
@@ -6108,8 +6341,127 @@ window.addEventListener('mousemove', e => {
 });
 window.addEventListener('mouseout', () => dot.style.opacity = '0');
 window.addEventListener('mouseover', () => dot.style.opacity = '1');
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const section = document.querySelector(".projects-section");
+    if (!section) return;
+
+    const track = section.querySelector("#projectsTrack");
+    const prevBtn = section.querySelector(".carousel-btn.prev");
+    const nextBtn = section.querySelector(".carousel-btn.next");
+    const progressBar = section.querySelector("#projectsProgress");
+    const counter = section.querySelector("#projectsCounter");
+
+    if (!track || !prevBtn || !nextBtn) {
+        console.error("Erreur : boutons ou conteneur du carrousel introuvables.");
+        return;
+    }
+
+    const cards = Array.from(track.querySelectorAll(".project-card"));
+
+    if (cards.length === 0) {
+        console.error("Aucun projet trouvé !");
+        return;
+    }
+
+    let activeIndex = 0;
+    let touchStartX = 0;
+
+    // AFFICHER UN PROJET
+    function showProject(index) {
+
+        activeIndex = (index + cards.length) % cards.length;
+
+        cards.forEach((card, i) => {
+
+            card.classList.remove("is-active", "is-prev", "is-next");
+
+            if (i === activeIndex) {
+                card.classList.add("is-active");
+            }
+
+            else if (i === (activeIndex - 1 + cards.length) % cards.length) {
+                card.classList.add("is-prev");
+            }
+
+            else if (i === (activeIndex + 1) % cards.length) {
+                card.classList.add("is-next");
+            }
+        });
+
+        // Compteur
+        if (counter) {
+            counter.textContent =
+                String(activeIndex + 1).padStart(2, "0") +
+                " / " +
+                String(cards.length).padStart(2, "0");
+        }
+
+        // Barre de progression
+        if (progressBar) {
+            progressBar.style.width =
+                ((activeIndex + 1) / cards.length * 100) + "%";
+        }
+    }
+
+    // BOUTON PRÉCÉDENT
+    prevBtn.onclick = function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        showProject(activeIndex - 1);
+    };
+
+    // BOUTON SUIVANT
+    nextBtn.onclick = function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        showProject(activeIndex + 1);
+    };
+
+    // NAVIGATION TACTILE MOBILE
+    track.addEventListener("touchstart", function (event) {
+        touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    track.addEventListener("touchend", function (event) {
+
+        const touchEndX = event.changedTouches[0].screenX;
+        const difference = touchStartX - touchEndX;
+
+        if (Math.abs(difference) > 50) {
+            showProject(activeIndex + (difference > 0 ? 1 : -1));
+        }
+
+    }, { passive: true });
+
+    // NAVIGATION CLAVIER
+    section.addEventListener("keydown", function (event) {
+
+        if (event.key === "ArrowRight") {
+            showProject(activeIndex + 1);
+        }
+
+        if (event.key === "ArrowLeft") {
+            showProject(activeIndex - 1);
+        }
+
+    });
+
+    // INITIALISATION
+    showProject(0);
+
+    console.log("Carrousel initialisé :", cards.length, "projets.");
+
+});
+
 </script>
 <!-- /CURSEUR -->
+
+
 
 </body>
 </html>
