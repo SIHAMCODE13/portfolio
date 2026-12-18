@@ -1662,284 +1662,464 @@ body:not(.dark-mode) .cursor {
 
 /* ========== SECTION EXPERIENCE – STYLE UNIQUE & COHÉRENT ========== */
 /* ===== EXPERIENCE : DESIGN FLUIDE & INTERACTIF ===== */
+
+/* ==========================================
+   EXPERIENCE SECTION - MODERN PORTFOLIO
+========================================== */
+
 .experience {
-  padding: 100px 0;
-  background: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
-              radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
-  overflow: hidden;
-  position: relative;
+    position: relative;
+    padding: 100px 0;
+    overflow: hidden;
 }
 
-.experience::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 10% 10%, rgba(0, 255, 255, 0.08) 0%, transparent 50%),
-              radial-gradient(circle at 90% 90%, rgba(255, 0, 255, 0.08) 0%, transparent 50%);
-  pointer-events: none;
-  animation: gradientShift 15s ease-in-out infinite alternate;
+.experience .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 25px;
 }
 
-@keyframes gradientShift {
-  0% { background-position: 0% 0%; }
-  100% { background-position: 100% 100%; }
+/* HEADER */
+
+.experience-heading {
+    text-align: center;
+    margin-bottom: 75px;
 }
+
+.experience-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--primary-color, #8b5cf6);
+    margin-bottom: 18px;
+}
+
+.experience-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+    margin: 0;
+}
+
+.experience-heading h2 span {
+    background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.experience-heading p {
+    font-size: 14px;
+    opacity: .65;
+    margin-top: 14px;
+}
+
+.heading-line {
+    width: 55px;
+    height: 3px;
+    border-radius: 5px;
+    margin: 22px auto 0;
+    background: linear-gradient(90deg, #8b5cf6, #06b6d4);
+}
+
+/* TIMELINE */
 
 .experience-timeline {
-  position: relative;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 20px;
+    position: relative;
+    max-width: 900px;
+    margin: auto;
 }
 
 .experience-timeline::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 30px;
-  width: 3px;
-  background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
-  border-radius: 2px;
-  animation: pulseLine 3s infinite ease-in-out;
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    bottom: 30px;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        #8b5cf6,
+        #06b6d4,
+        #3b82f6,
+        transparent
+    );
 }
 
-@keyframes pulseLine {
-  0%, 100% { opacity: 0.3; transform: scaleY(1); }
-  50% { opacity: 1; transform: scaleY(1.02); }
-}
+/* EXPERIENCE ITEM */
 
 .experience-item {
-  position: relative;
-  margin-bottom: 60px;
-  padding-left: 80px;
-  opacity: 0;
-  transform: translateX(-40px);
-  animation: slideInLeft 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    position: relative;
+    padding-left: 65px;
+    margin-bottom: 38px;
 }
 
-.experience-item:nth-child(odd) {
-  animation-delay: 0.2s;
+/* TIMELINE ICON */
+
+.timeline-marker {
+    position: absolute;
+    left: 0;
+    top: 30px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    color: white;
+    font-size: 15px;
+    z-index: 2;
+    box-shadow: 0 0 0 7px var(--background-color, #10101a);
+    transition: transform .3s ease;
 }
 
-.experience-item:nth-child(even) {
-  animation-delay: 0.4s;
+.marker-purple {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
 }
 
-@keyframes slideInLeft {
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.marker-cyan {
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
 }
 
-.experience-item::before {
-  content: '';
-  position: absolute;
-  left: 22px;
-  top: 0;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--gradient);
-  border: 4px solid var(--white);
-  box-shadow: 0 0 0 4px var(--primary-color), 0 0 20px var(--primary-color);
-  z-index: 2;
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+.marker-blue {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
 }
 
-.experience-item:hover::before {
-  transform: scale(1.3);
-  box-shadow: 0 0 30px var(--primary-color), 0 0 0 6px var(--white);
+.experience-item:hover .timeline-marker {
+    transform: scale(1.12) rotate(-5deg);
 }
+
+/* MAIN CARD */
 
 .experience-content {
-  background: var(--card-bg);
-  padding: 30px;
-  border-radius: 24px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  position: relative;
-  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  backdrop-filter: blur(10px);
+    position: relative;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid rgba(140, 140, 160, .18);
+    background: rgba(140, 140, 160, .045);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: all .35s ease;
 }
 
 .experience-content:hover {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 0 30px rgba(99, 102, 241, 0.3);
-  border-color: rgba(99, 102, 241, 0.4);
+    transform: translateY(-5px);
+    border-color: rgba(139, 92, 246, .55);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .12);
 }
 
-.experience-date {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--gradient);
-  color: white;
-  padding: 10px 20px;
-  border-radius: 50px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-  box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
-  transition: all 0.3s ease;
+/* TOP INFORMATION */
+
+.experience-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
 }
 
-.experience-date:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+.experience-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin-bottom: 14px;
 }
 
-.experience-date i {
-  animation: bounce 2s infinite;
+.type-internship {
+    background: rgba(139, 92, 246, .12);
+    color: #a78bfa;
 }
 
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+.type-freelance {
+    background: rgba(6, 182, 212, .12);
+    color: #22d3ee;
 }
 
 .experience-title {
-  font-size: 1.5rem;
-  margin-bottom: 12px;
-  color: var(--text-color);
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--text-color), var(--primary-color));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 750;
+    margin: 0 0 9px;
 }
 
 .experience-company {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--primary-color);
-  font-weight: 600;
-  margin-bottom: 20px;
-  font-size: 1.1rem;
+    font-size: 12px;
+    opacity: .7;
 }
+
+.experience-company i {
+    margin-right: 6px;
+    color: #a78bfa;
+}
+
+.experience-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    opacity: .7;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgba(140, 140, 160, .09);
+}
+
+/* DESCRIPTION */
 
 .experience-description {
-  margin-bottom: 25px;
-  color: var(--text-color);
-  opacity: 0.9;
-  line-height: 1.8;
-  font-size: 1rem;
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: .72;
+    margin: 22px 0;
+    max-width: 700px;
 }
 
-.experience-tasks {
-  margin-bottom: 25px;
-  padding-left: 0;
-  list-style: none;
+/* HIGHLIGHTS */
+
+.experience-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
 }
 
-.experience-tasks li {
-  margin-bottom: 12px;
-  position: relative;
-  padding-left: 25px;
-  opacity: 0;
-  transform: translateX(-20px);
-  animation: fadeInTask 0.6s ease forwards;
+.experience-highlight {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    min-height: 45px;
+    border-radius: 10px;
+    background: rgba(140, 140, 160, .07);
+    border: 1px solid rgba(140, 140, 160, .1);
+    font-size: 10px;
+    font-weight: 650;
+    transition: all .3s ease;
 }
 
-.experience-tasks li:nth-child(1) { animation-delay: 0.1s; }
-.experience-tasks li:nth-child(2) { animation-delay: 0.2s; }
-.experience-tasks li:nth-child(3) { animation-delay: 0.3s; }
-.experience-tasks li:nth-child(4) { animation-delay: 0.4s; }
-
-@keyframes fadeInTask {
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.experience-highlight i {
+    color: #a78bfa;
+    font-size: 15px;
 }
 
-.experience-tasks li::before {
-  content: '▹';
-  position: absolute;
-  left: 0;
-  color: var(--primary-color);
-  font-weight: bold;
-  font-size: 1.2rem;
-  transition: all 0.3s ease;
+.experience-highlight:hover {
+    background: rgba(139, 92, 246, .12);
+    transform: translateY(-3px);
 }
 
-.experience-tasks li:hover::before {
-  color: var(--secondary-color);
-  transform: scale(1.3);
-}
+/* TECHNOLOGY TAGS */
 
 .experience-skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-.skill-tag {
-  background: rgba(99, 102, 241, 0.1);
-  color: var(--primary-color);
-  padding: 8px 16px;
-  border-radius: 50px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  cursor: pointer;
-  border: 1px solid rgba(99, 102, 241, 0.2);
+.experience-skills .skill-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 600;
+    background: rgba(139, 92, 246, .09);
+    border: 1px solid rgba(139, 92, 246, .19);
+    transition: all .25s ease;
 }
 
-.skill-tag:hover {
-  background: var(--primary-color);
-  color: white;
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
-  border-color: transparent;
+.experience-skills .skill-tag:hover {
+    color: #fff;
+    background: #8b5cf6;
+    border-color: #8b5cf6;
+    transform: translateY(-2px);
 }
 
-/* Responsive */
+/* EXPANDABLE DETAILS */
+
+.experience-details {
+    margin-top: 22px;
+    border-top: 1px solid rgba(140, 140, 160, .15);
+    padding-top: 16px;
+}
+
+.experience-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: #a78bfa;
+    transition: color .3s ease;
+}
+
+.experience-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.experience-details summary:hover {
+    color: #06b6d4;
+}
+
+.details-arrow {
+    transition: transform .3s ease;
+}
+
+.experience-details[open] .details-arrow {
+    transform: rotate(180deg);
+}
+
+.experience-details ul {
+    padding-left: 20px;
+    margin: 18px 0 5px;
+    animation: experienceReveal .35s ease;
+}
+
+.experience-details li {
+    font-size: 12px;
+    line-height: 1.8;
+    opacity: .75;
+    margin-bottom: 9px;
+    padding-left: 5px;
+}
+
+.experience-details li::marker {
+    color: #8b5cf6;
+}
+
+/* FOOTER */
+
+.experience-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 55px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    opacity: .6;
+}
+
+.footer-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #06b6d4;
+    box-shadow: 0 0 12px #06b6d4;
+}
+
+/* ANIMATIONS */
+
+@keyframes experienceReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 768px) {
-  .experience-timeline::before {
-    left: 20px;
-  }
-  
-  .experience-item {
-    padding-left: 60px;
-  }
-  
-  .experience-item::before {
-    left: 12px;
-  }
-  
-  .experience-content {
-    padding: 25px;
-  }
-  
-  .experience-title {
-    font-size: 1.3rem;
-  }
+
+    .experience {
+        padding: 70px 0;
+    }
+
+    .experience-heading {
+        margin-bottom: 50px;
+    }
+
+    .experience-item {
+        padding-left: 48px;
+    }
+
+    .experience-timeline::before {
+        left: 15px;
+    }
+
+    .timeline-marker {
+        width: 34px;
+        height: 34px;
+        font-size: 12px;
+    }
+
+    .experience-content {
+        padding: 22px 18px;
+    }
+
+    .experience-top {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .experience-date {
+        order: -1;
+    }
+
+    .experience-title {
+        font-size: 18px;
+    }
+
+    .experience-highlights {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .experience-highlight {
+        padding: 11px;
+    }
 }
 
-@media (max-width: 480px) {
-  .experience-content {
-    padding: 20px;
-  }
-  
-  .experience-date {
-    font-size: 0.8rem;
-    padding: 8px 16px;
-  }
-  
-  .skill-tag {
-    font-size: 0.75rem;
-    padding: 6px 12px;
-  }
+@media (max-width: 420px) {
+
+    .experience .container {
+        padding: 0 14px;
+    }
+
+    .experience-item {
+        padding-left: 40px;
+    }
+
+    .experience-content {
+        padding: 18px 14px;
+    }
+
+    .experience-title {
+        font-size: 16px;
+    }
+
+    .experience-description {
+        font-size: 12px;
+    }
+
+    .experience-skills .skill-tag {
+        font-size: 9px;
+        padding: 6px 8px;
+    }
 }
 
+/* ACCESSIBILITY */
 
-
-
-
-
+@media (prefers-reduced-motion: reduce) {
+    .experience *,
+    .experience *::before,
+    .experience *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
 
 
 
@@ -4663,79 +4843,285 @@ canvas.addEventListener('mousemove', (e) => {
         </div>
     </section>
             <!-- Experience Section -->
- <!-- Experience Section -->
-    <section id="experience" class="experience fade-in">
-        <div class="container">
-            <h2>Expérience Professionnelle</h2>
-            
-            <div class="experience-timeline">
-              <div class="experience-item">
-    <div class="experience-content">
-        <div class="experience-date">
-            <i class="fas fa-calendar"></i>
-            Juillet 2026 – Août 2026
+ 
+<!-- EXPERIENCE SECTION -->
+<section id="experience" class="experience fade-in">
+
+    <div class="container">
+
+        <div class="experience-heading">
+            <span class="experience-eyebrow">MY PROFESSIONAL JOURNEY</span>
+            <h2>Expérience <span>Professionnelle</span></h2>
+            <p>Building, developing & delivering solutions.</p>
+            <div class="heading-line"></div>
         </div>
-        <h3 class="experience-title">Stagiaire en Développement Mobile & DevOps</h3>
-        <div class="experience-company">
-            <i class="fas fa-building"></i>
-            MAS de Fès
-        </div>
-        <p class="experience-description">
-            Développement d'une application mobile de gestion de club de football (Flutter + Spring Boot) avec mise en place d'une chaîne DevOps complète.
-        </p>
-        <ul class="experience-tasks">
-            <li>Application mobile multiplateforme en <strong>Flutter</strong> connectée à une API REST <strong>Spring Boot</strong></li>
-            <li>Authentification sécurisée par <strong>JWT</strong> et chat temps réel via <strong>WebSocket</strong></li>
-            <li><strong>Conteneurisation</strong> Docker / Docker Compose et pipeline <strong>CI/CD</strong> GitHub Actions</li>
-            <li>Documentation technique et analyse de sécurité</li>
-        </ul>
-        <div class="experience-skills">
-            <span class="skill-tag">Flutter</span>
-            <span class="skill-tag">Spring Boot</span>
-            <span class="skill-tag">JWT</span>
-            <span class="skill-tag">WebSocket</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">CI/CD</span>
-        </div>
-    </div>
-</div>
-                <div class="experience-item">
-                    <div class="experience-content">
-                        <div class="experience-date">
-                            <i class="fas fa-calendar"></i>
-                            Juillet 2025 – Août 2025
-                        </div>
-                        <h3 class="experience-title">Stagiaire en Développement Web & Sécurité Informatique</h3>
-                        <div class="experience-company">
-                            <i class="fas fa-building"></i>
-                            FLDM
-                        </div>
-                        <p class="experience-description">
-                            Stage intensif en développement web et sécurité informatique avec réalisation d'une plateforme complète et audit de sécurité.
-                        </p>
-                        <ul class="experience-tasks">
-                            <li>Développement d'une plateforme web de gestion des emplois du temps (Laravel, HTML, CSS, JavaScript, Bootstrap)</li>
-                            <li>Conception de la base de données et intégration de l'interface utilisateur</li>
-                            <li>Audit de sécurité réseau (Nmap, Wireshark, SSL Test, OWASP ZAP)</li>
-                            <li>Rédaction d'un rapport final avec recommandations d'amélioration</li>
-                        </ul>
-                        <div class="experience-skills">
-                            <span class="skill-tag">Laravel</span>
-                            <span class="skill-tag">HTML/CSS</span>
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">Bootstrap</span>
-                            <span class="skill-tag">PHP</span>
-                            <span class="skill-tag">OWASP</span>
-                            <span class="skill-tag">Nmap</span>
-                            <span class="skill-tag">Wireshark</span>
-                            <span class="skill-tag">Certificats SSL</span>
-                        </div>
-                    </div>
+
+        <div class="experience-timeline">
+
+            <!-- 01 - STAGE DEVOPS -->
+            <article class="experience-item">
+                <div class="timeline-marker marker-purple">
+                    <i class="fas fa-rocket"></i>
                 </div>
-                
-            </div>
+
+                <div class="experience-content">
+
+                    <div class="experience-top">
+                        <div>
+                            <span class="experience-type type-internship">
+                                <i class="fas fa-briefcase"></i> INTERNSHIP
+                            </span>
+
+                            <h3 class="experience-title">
+                                Mobile Development, Backend & DevOps
+                            </h3>
+
+                            <div class="experience-company">
+                                <i class="fas fa-building"></i>
+                                Maghreb Association Sportive de Fès (MAS)
+                            </div>
+                        </div>
+
+                        <span class="experience-date">
+                            <i class="far fa-calendar-alt"></i>
+                            JUL — AUG 2026
+                        </span>
+                    </div>
+
+                    <p class="experience-description">
+                        Développement et industrialisation d'une application
+                        mobile de gestion de club de football.
+                    </p>
+
+                    <div class="experience-highlights">
+
+                        <div class="experience-highlight">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Mobile Development</span>
+                        </div>
+
+                        <div class="experience-highlight">
+                            <i class="fas fa-cubes"></i>
+                            <span>Docker & Containerization</span>
+                        </div>
+
+                        <div class="experience-highlight">
+                            <i class="fas fa-code-branch"></i>
+                            <span>CI/CD Automation</span>
+                        </div>
+
+                    </div>
+
+                    <div class="experience-skills">
+                        <span class="skill-tag">Flutter</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Docker Compose</span>
+                        <span class="skill-tag">GitHub Actions</span>
+                        <span class="skill-tag">CI/CD</span>
+                    </div>
+
+                    <details class="experience-details">
+                        <summary>
+                            <span><i class="fas fa-terminal"></i> Technical contributions</span>
+                            <i class="fas fa-chevron-down details-arrow"></i>
+                        </summary>
+
+                        <ul>
+                            <li>Conteneurisation du backend avec un Dockerfile multi-stage.</li>
+                            <li>Orchestration de MySQL et du backend via Docker Compose avec volumes et healthchecks.</li>
+                            <li>Automatisation de 3 étapes CI/CD avec GitHub Actions : tests backend, build Docker et build Flutter.</li>
+                            <li>Externalisation des secrets via variables d'environnement.</li>
+                            <li>Documentation technique et analyse de sécurité.</li>
+                        </ul>
+                    </details>
+
+                </div>
+            </article>
+
+
+            <!-- 02 - FREELANCE -->
+            <article class="experience-item">
+                <div class="timeline-marker marker-cyan">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+
+                <div class="experience-content">
+
+                    <div class="experience-top">
+                        <div>
+                            <span class="experience-type type-freelance">
+                                <i class="fas fa-code"></i> FREELANCE
+                            </span>
+
+                            <h3 class="experience-title">
+                                Mobile & Backend Developer
+                            </h3>
+
+                            <div class="experience-company">
+                                <i class="fas fa-building"></i>
+                                Maghreb Association Sportive de Fès (MAS)
+                            </div>
+                        </div>
+
+                        <span class="experience-date">
+                            <i class="far fa-calendar-alt"></i>
+                            JAN — JUN 2026
+                        </span>
+                    </div>
+
+                    <p class="experience-description">
+                        Conception et développement d'une application mobile
+                        complète avec backend sécurisé et fonctionnalités
+                        de communication en temps réel.
+                    </p>
+
+                    <div class="experience-highlights">
+
+                        <div class="experience-highlight">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Full Stack Development</span>
+                        </div>
+
+                        <div class="experience-highlight">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure Authentication</span>
+                        </div>
+
+                        <div class="experience-highlight">
+                            <i class="fas fa-comments"></i>
+                            <span>Real-Time Communication</span>
+                        </div>
+
+                    </div>
+
+                    <div class="experience-skills">
+                        <span class="skill-tag">Flutter</span>
+                        <span class="skill-tag">Dart</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Spring Boot 3</span>
+                        <span class="skill-tag">Spring Security</span>
+                        <span class="skill-tag">JWT</span>
+                        <span class="skill-tag">MySQL 8</span>
+                        <span class="skill-tag">WebSocket</span>
+                        <span class="skill-tag">STOMP</span>
+                        <span class="skill-tag">SockJS</span>
+                    </div>
+
+                    <details class="experience-details">
+                        <summary>
+                            <span><i class="fas fa-terminal"></i> Technical contributions</span>
+                            <i class="fas fa-chevron-down details-arrow"></i>
+                        </summary>
+
+                        <ul>
+                            <li>Développement d'une application multiplateforme Flutter connectée à une API REST Spring Boot 3.</li>
+                            <li>Conception et intégration de la base de données MySQL 8.</li>
+                            <li>Implémentation de l'authentification JWT avec Spring Security.</li>
+                            <li>Gestion des autorisations et des rôles multiples.</li>
+                            <li>Intégration d'un chat temps réel avec WebSocket, STOMP et SockJS.</li>
+                        </ul>
+                    </details>
+
+                </div>
+            </article>
+
+
+            <!-- 03 - STAGE FLDM -->
+            <article class="experience-item">
+                <div class="timeline-marker marker-blue">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+
+                <div class="experience-content">
+
+                    <div class="experience-top">
+                        <div>
+                            <span class="experience-type type-internship">
+                                <i class="fas fa-briefcase"></i> INTERNSHIP
+                            </span>
+
+                            <h3 class="experience-title">
+                                Web Development & Cybersecurity
+                            </h3>
+
+                            <div class="experience-company">
+                                <i class="fas fa-building"></i>
+                                Faculté des Lettres et des Sciences Humaines (FLDM)
+                            </div>
+                        </div>
+
+                        <span class="experience-date">
+                            <i class="far fa-calendar-alt"></i>
+                            JUL — AUG 2025
+                        </span>
+                    </div>
+
+                    <p class="experience-description">
+                        Développement d'une plateforme web de gestion
+                        des emplois du temps et réalisation d'un audit
+                        de sécurité informatique.
+                    </p>
+
+                    <div class="experience-highlights">
+
+                        <div class="experience-highlight">
+                            <i class="fas fa-globe"></i>
+                            <span>Web Development</span>
+                        </div>
+
+                        <div class="experience-highlight">
+                            <i class="fas fa-database"></i>
+                            <span>Database Design</span>
+                        </div>
+
+                        <div class="experience-highlight">
+                            <i class="fas fa-user-shield"></i>
+                            <span>Security Audit</span>
+                        </div>
+
+                    </div>
+
+                    <div class="experience-skills">
+                        <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Bootstrap</span>
+                        <span class="skill-tag">Nmap</span>
+                        <span class="skill-tag">Wireshark</span>
+                        <span class="skill-tag">OWASP ZAP</span>
+                        <span class="skill-tag">SSL</span>
+                    </div>
+
+                    <details class="experience-details">
+                        <summary>
+                            <span><i class="fas fa-terminal"></i> Technical contributions</span>
+                            <i class="fas fa-chevron-down details-arrow"></i>
+                        </summary>
+
+                        <ul>
+                            <li>Développement d'une plateforme web de gestion des emplois du temps avec Laravel.</li>
+                            <li>Conception de la base de données et intégration de l'interface utilisateur.</li>
+                            <li>Audit de sécurité réseau et web avec Nmap, Wireshark, SSL Test et OWASP ZAP.</li>
+                            <li>Rédaction d'un rapport d'audit avec recommandations d'amélioration.</li>
+                        </ul>
+                    </details>
+
+                </div>
+            </article>
+
         </div>
-    </section>
+
+        <div class="experience-footer">
+            <span class="footer-dot"></span>
+            <span>Always learning. Always building.</span>
+        </div>
+
+    </div>
+</section>
 
 
   <!-- Certifications Section -->
